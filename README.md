@@ -27,7 +27,8 @@ Lockout scheduled by matt.brown for 14/12/2026 20:00 (20:00 UTC), all instances:
 Lockout for 14/12/2026 20:00 (20:00 UTC), all instances, stopped by matt.brown. Its reason was: Upgrade to 26.101.0300
 ```
 
-The time is shown in the user's time zone, followed by UTC. The message says whether the lockout covers this instance
+The time is shown in the user's time zone and date format (their locale), followed by UTC; a user with a US locale
+sees `12/14/2026 8:00 PM (8:00 PM UTC)`. The message says whether the lockout covers this instance
 only, all instances, or both.
 
 The same line goes to the request trace (Apply Updates, **Settings > Trace**), starting `AcumaticaLockoutLog |`.
@@ -50,8 +51,8 @@ Nothing is logged if:
 
   | Acumatica | Release | Built against |
   |---|---|---|
-  | 2026 R1 | [1.0.0 for Acumatica 2026 R1](../../releases/tag/v1.0.0) | build 26.101.0225, tested |
-  | 2026 R2 | [1.0.0 for Acumatica 2026 R2](../../releases/tag/v1.0.0-2026R2) | build 26.200.0334, tested |
+  | 2026 R1 | [1.0.1 for Acumatica 2026 R1](../../releases/tag/v1.0.1) | build 26.101.0225 |
+  | 2026 R2 | [1.0.1 for Acumatica 2026 R2](../../releases/tag/v1.0.1-2026R2) | build 26.200.0334 |
 
   Versions before 2026 R1 are not supported.
 - Permission to import and publish customisation projects.

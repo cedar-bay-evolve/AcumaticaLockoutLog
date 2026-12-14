@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using Microsoft.Extensions.Logging;
 using PX.Data;
 using PX.Data.Maintenance;
@@ -78,7 +79,8 @@ namespace AcumaticaLockoutLog
 
         private void Record(LockoutSnapshot before, LockoutSnapshot after)
         {
-            LockoutLogEntry entry = LockoutLogMessages.Describe(before, after, CurrentUser?.GetUserName());
+            // Acumatica sets the request's culture from the user's locale, so the message's dates follow it.
+            LockoutLogEntry entry = LockoutLogMessages.Describe(before, after, CurrentUser?.GetUserName(), CultureInfo.CurrentCulture);
             if (entry == null)
                 return;
 

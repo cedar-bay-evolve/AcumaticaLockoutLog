@@ -55,12 +55,17 @@ namespace AcumaticaLockoutLog
         /// <summary>The start of every trace line this package writes.</summary>
         public const string TracePrefix = "AcumaticaLockoutLog | ";
 
-        private const string DateFormat = "dd/MM/yyyy HH:mm";
-        private const string TimeFormat = "HH:mm";
-
         /// <summary>The entry for a change from before to after, or null when the lockout did not change.</summary>
         public static LockoutLogEntry Describe(LockoutSnapshot before, LockoutSnapshot after, string user)
+            => Describe(before, after, user, CultureInfo.CurrentCulture);
+
+        /// <summary>
+        /// The entry for a change from before to after, or null when the lockout did not change. Dates and times are
+        /// written in the culture given: in Acumatica, the signed-in user's locale.
+        /// </summary>
+        public static LockoutLogEntry Describe(LockoutSnapshot before, LockoutSnapshot after, string user, CultureInfo culture)
         {
+            culture = culture ?? CultureInfo.CurrentCulture;
             before = before ?? new LockoutSnapshot();
             after = after ?? new LockoutSnapshot();
             if (Same(before, after))
@@ -72,7 +77,7 @@ namespace AcumaticaLockoutLog
                 {
                     EventId = ScheduledEventId,
                     Title = "Lockout scheduled",
-                    Message = "Lockout scheduled by " + who + " for " + When(after) + ", " + Scope(after) + ": " + Reason(after)
+                    Message = "Lockout scheduled by " + who + " for " + When(after, culture) + ", " + Scope(after) + ": " + Reason(after)
                 };
 
             if (!after.Any)
@@ -80,7 +85,7 @@ namespace AcumaticaLockoutLog
                 {
                     EventId = StoppedEventId,
                     Title = "Lockout stopped",
-                    Message = "Lockout for " + When(before) + ", " + Scope(before) + ", stopped by " + who
+                    Message = "Lockout for " + When(before, culture) + ", " + Scope(before) + ", stopped by " + who
                         + ". Its reason was: " + Reason(before)
                 };
 
@@ -91,7 +96,7 @@ namespace AcumaticaLockoutLog
                 {
                     EventId = StoppedEventId,
                     Title = "Lockout stopped",
-                    Message = "Lockout for " + When(before) + ", this instance only, stopped by " + who
+                    Message = "Lockout for " + When(before, culture) + ", this instance only, stopped by " + who
                         + "; the lockout for all instances is still scheduled. Its reason was: " + Reason(before)
                 };
 
@@ -99,22 +104,26 @@ namespace AcumaticaLockoutLog
             {
                 EventId = ChangedEventId,
                 Title = "Lockout changed",
-                Message = "Lockout changed by " + who + ": was " + When(before) + ", " + Scope(before) + ": " + Reason(before)
-                    + "; now " + When(after) + ", " + Scope(after) + ": " + Reason(after)
+                Message = "Lockout changed by " + who + ": was " + When(before, culture) + ", " + Scope(before) + ": " + Reason(before)
+                    + "; now " + When(after, culture) + ", " + Scope(after) + ": " + Reason(after)
             };
         }
 
-        /// <summary>The lockout's start: the user's time, then UTC (the time only when it is the same day).</summary>
-        public static string When(LockoutSnapshot lockout)
+        /// <summary>
+        /// The lockout's start: the user's time, then UTC (the time only when it is the same day), in the culture's short
+        /// date and time patterns.
+        /// </summary>
+        public static string When(LockoutSnapshot lockout, CultureInfo culture)
         {
+            culture = culture ?? CultureInfo.CurrentCulture;
             if (lockout?.LocalTime == null && lockout?.UtcTime == null)
                 return "no time";
             DateTime local = lockout.LocalTime ?? lockout.UtcTime.Value;
-            string text = local.ToString(DateFormat, CultureInfo.InvariantCulture);
+            string text = local.ToString("g", culture);
             if (lockout.UtcTime == null)
                 return text;
             DateTime utc = lockout.UtcTime.Value;
-            return text + " (" + utc.ToString(utc.Date == local.Date ? TimeFormat : DateFormat, CultureInfo.InvariantCulture) + " UTC)";
+            return text + " (" + utc.ToString(utc.Date == local.Date ? "t" : "g", culture) + " UTC)";
         }
 
         /// <summary>Which lockouts: this instance, all instances, or both.</summary>
