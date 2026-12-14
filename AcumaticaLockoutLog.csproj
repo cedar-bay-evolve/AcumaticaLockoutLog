@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- AcumaticaLockoutLog: records who scheduled or stopped a lockout on Apply Updates, in System Events. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>AcumaticaLockoutLog</RootNamespace>
+    <AssemblyName>AcumaticaLockoutLog</AssemblyName>
+    <Version>1.0.0</Version>
+    <Deterministic>true</Deterministic>
+    <!-- No local folder names in the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <!-- The Acumatica site to build against: dotnet build -p:AcumaticaSitePath="C:\Acumatica ERP\<your site>" -->
+    <AcumaticaSitePath Condition="'$(AcumaticaSitePath)' == ''">C:\Acumatica ERP\AcumaticaERP</AcumaticaSitePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PX.Data;PX.Common;PX.Common.Std;Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>$(AcumaticaSitePath)\Bin\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Compile Remove="tests\**;dist\**;Customization\**" />
+  </ItemGroup>
+  <Target Name="CheckAcumaticaSite" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(AcumaticaSitePath)\Bin\PX.Data.dll')" Text="Set AcumaticaSitePath to an Acumatica site folder (the one holding Bin\PX.Data.dll)." />
+  </Target>
+</Project>
