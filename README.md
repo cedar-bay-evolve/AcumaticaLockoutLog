@@ -46,13 +46,20 @@ Nothing is logged if:
 
 ## Requirements
 
-- Acumatica **2026 R1** (build 26.101.0225, where it has been tested). It also compiles against 2026 R2.
+- Acumatica **2026 R1** or **2026 R2**, with a release for each:
+
+  | Acumatica | Release | Built against |
+  |---|---|---|
+  | 2026 R1 | [1.0.0 for Acumatica 2026 R1](../../releases/tag/v1.0.0) | build 26.101.0225, tested |
+  | 2026 R2 | [1.0.0 for Acumatica 2026 R2](../../releases/tag/v1.0.0-2026R2) | build 26.200.0334, not yet tested on a site |
+
+  Versions before 2026 R1 are not supported.
 - Permission to import and publish customisation projects.
 
 ## Installing
 
-1. Download `AcumaticaLockoutLog.zip` from the [latest release](../../releases/latest). Keep the file name: the
-   customisation project takes its name from it.
+1. Download `AcumaticaLockoutLog.zip` from the release for your Acumatica version (see Requirements). Keep the file
+   name: the customisation project takes its name from it.
 2. **Customization Projects (SM204505)**: **Import** the zip.
 3. Tick it together with the projects already published, and **Publish**.
 
@@ -67,7 +74,7 @@ dotnet build AcumaticaLockoutLog.csproj -c Release -p:AcumaticaSitePath="C:\Acum
 ```
 
 To make a customisation package, zip `bin\Release\net48\AcumaticaLockoutLog.dll` as `Bin/AcumaticaLockoutLog.dll`
-together with this `project.xml`, and name the zip `AcumaticaLockoutLog.zip`:
+together with this `project.xml`, and name the zip `AcumaticaLockoutLog.zip` (for 2026 R2, `product-version="26.200"`):
 
 ```xml
 <Customization level="" description="AcumaticaLockoutLog: records who scheduled or stopped a lockout on Apply Updates, in System Events" product-version="26.101">
