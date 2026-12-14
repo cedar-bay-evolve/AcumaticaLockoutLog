@@ -51,7 +51,7 @@ Nothing is logged if:
   | Acumatica | Release | Built against |
   |---|---|---|
   | 2026 R1 | [1.0.0 for Acumatica 2026 R1](../../releases/tag/v1.0.0) | build 26.101.0225, tested |
-  | 2026 R2 | [1.0.0 for Acumatica 2026 R2](../../releases/tag/v1.0.0-2026R2) | build 26.200.0334, not yet tested on a site |
+  | 2026 R2 | [1.0.0 for Acumatica 2026 R2](../../releases/tag/v1.0.0-2026R2) | build 26.200.0334, tested |
 
   Versions before 2026 R1 are not supported.
 - Permission to import and publish customisation projects.
